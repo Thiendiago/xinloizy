@@ -3,296 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Happy Women's Day</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
-
+<meta name="theme-color" content="#17131b">
+<title>Một lời xin lỗi</title>
 <style>
-
-body{
-margin:0;
-background:#050510;
-overflow:hidden;
-font-family:Poppins;
-color:white;
-text-align:center;
-}
-
-canvas{
-position:fixed;
-top:0;
-left:0;
-}
-
-.title{
-
-position:absolute;
-top:40%;
-width:100%;
-
-font-family:'Dancing Script',cursive;
-
-font-size:60px;
-
-color:#fff;
-
-text-shadow:
-0 0 10px #ff4da6,
-0 0 20px #ff4da6,
-0 0 40px #ff4da6;
-
-animation:fadeIn 3s;
-
-}
-
-.subtitle{
-
-margin-top:20px;
-
-font-size:28px;
-
-font-family:Poppins;
-
-}
-
-@keyframes fadeIn{
-
-from{
-opacity:0;
-transform:translateY(40px);
-}
-
-to{
-opacity:1;
-transform:translateY(0);
-}
-
-}
-
-.heart{
-
-position:absolute;
-color:#ff4d6d;
-
-animation:fly 6s linear infinite;
-
-}
-
-@keyframes fly{
-
-0%{
-transform:translateY(0);
-opacity:1;
-}
-
-100%{
-transform:translateY(-800px);
-opacity:0;
-}
-
-}
-
-.petal{
-
-position:absolute;
-
-font-size:22px;
-
-animation:fall linear infinite;
-
-}
-
-@keyframes fall{
-
-0%{
-transform:translateY(-50px) rotate(0deg);
-}
-
-100%{
-transform:translateY(100vh) rotate(360deg);
-}
-
-}
-
+  :root{
+    --bg:#17131b; --rose:#d8a0a6; --rose2:#f0c8c5;
+    --cream:#f5eee8; --muted:#c8b8b5; --gold:#c8a879;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; min-height:100vh; overflow-x:hidden; color:var(--cream);
+    font-family:Georgia,"Times New Roman",serif;
+    background:
+      radial-gradient(ellipse at 50% 5%,rgba(125,72,91,.28),transparent 42%),
+      radial-gradient(ellipse at 80% 90%,rgba(90,55,69,.2),transparent 35%),
+      var(--bg);
+  }
+  body:before{
+    content:"";position:fixed;inset:14px;border:1px solid rgba(200,168,121,.22);
+    pointer-events:none;z-index:10;
+  }
+  .grain{position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+  .page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:70px 24px 50px}
+  .eyebrow{font:10px/1.5 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);text-align:center}
+  h1{font-size:clamp(32px,7vw,56px);font-weight:400;letter-spacing:.025em;text-align:center;margin:16px 0 10px}
+  .subtitle{color:var(--muted);font-size:15px;text-align:center;line-height:1.8;max-width:440px;margin:0 auto}
+  .stage{width:min(100%,560px);min-height:390px;display:grid;place-items:center;position:relative;margin:24px auto 10px}
+  .envelope-wrap{position:relative;width:min(330px,82vw);height:220px;cursor:pointer;filter:drop-shadow(0 22px 35px rgba(0,0,0,.35));transition:transform .5s}
+  .envelope-wrap:hover{transform:translateY(-5px)}
+  .envelope{position:absolute;inset:28px 0 0;height:174px;background:linear-gradient(145deg,#9c626e,#68434f);border-radius:4px;overflow:visible}
+  .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.5%,rgba(35,20,28,.18) 50%),linear-gradient(45deg,transparent 49.5%,rgba(255,255,255,.09) 50%)}
+  .flap{position:absolute;z-index:4;top:28px;left:0;width:0;height:0;border-left:165px solid transparent;border-right:165px solid transparent;border-top:112px solid #bd8490;transform-origin:top;transition:transform .85s cubic-bezier(.2,.7,.2,1),z-index .1s .35s}
+  .letter{position:absolute;z-index:2;left:16px;right:16px;bottom:10px;height:166px;padding:24px 20px;background:#f5eee8;color:#57434a;text-align:center;transition:transform 1s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .letter small{font:9px Arial,sans-serif;letter-spacing:.25em;color:#9b7278;text-transform:uppercase}
+  .letter strong{font-size:25px;font-weight:400;margin-top:12px}
+  .seal{position:absolute;z-index:5;left:50%;top:112px;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;background:linear-gradient(145deg,#e0b5a8,#a96d70);display:grid;place-items:center;color:#fff1e9;font-size:18px;box-shadow:0 3px 12px #482b35;transition:opacity .3s}
+  .envelope-wrap.open .flap{transform:rotateX(180deg);z-index:1}
+  .envelope-wrap.open .letter{transform:translateY(-115px);transition-delay:.25s}
+  .envelope-wrap.open .seal{opacity:0}
+  .tap-hint{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c5a6a5;text-align:center;margin-top:18px;animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.45}}
+  .message{width:min(100%,600px);margin:12px auto 0;text-align:center;opacity:0;transform:translateY(18px);max-height:0;overflow:hidden;transition:opacity .9s,transform .9s,max-height 1.2s}
+  .message.show{opacity:1;transform:none;max-height:900px}
+  .rule{width:54px;height:1px;background:var(--gold);margin:24px auto}
+  .message h2{font-size:clamp(27px,6vw,38px);font-weight:400;color:var(--rose2);margin:0 0 20px}
+  .typed{font-size:clamp(17px,3.7vw,20px);line-height:2;color:#e8dcda;min-height:130px;white-space:pre-line}
+  .signature{font-style:italic;color:var(--rose);font-size:18px;margin:20px 0 26px;opacity:0;transition:opacity 1s}
+  .signature.show{opacity:1}
+  .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px auto 0}
+  button{font:11px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;border:1px solid rgba(200,168,121,.65);background:transparent;color:var(--cream);padding:14px 20px;cursor:pointer;transition:.25s}
+  button:hover{background:rgba(200,168,121,.14);border-color:var(--rose2);transform:translateY(-2px)}
+  button.primary{background:#a66f79;border-color:#a66f79;color:#fff7f2}
+  button.primary:hover{background:#bb818b}
+  .music{position:fixed;right:28px;bottom:27px;z-index:12;border-radius:30px;padding:11px 14px;background:rgba(30,23,30,.8);backdrop-filter:blur(10px);font-size:10px}
+  .footer{font:9px Arial,sans-serif;letter-spacing:.2em;color:#8d777b;text-align:center;margin-top:65px;text-transform:uppercase}
+  .float{position:fixed;bottom:-30px;z-index:0;pointer-events:none;animation:rise linear forwards;opacity:0;color:#d99ba5}
+  @keyframes rise{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.65}85%{opacity:.5}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+  .petal{position:fixed;top:-30px;z-index:0;pointer-events:none;width:12px;height:18px;border-radius:80% 0 80% 0;background:linear-gradient(145deg,#d99ba5,#8c4f61);opacity:.65;animation:fall linear forwards}
+  @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(640deg);opacity:.05}}
+  @media(max-width:480px){
+    .page{padding-top:58px}.stage{min-height:340px;margin-top:14px}
+    .envelope-wrap{transform:scale(.9)}.envelope-wrap:hover{transform:scale(.9)}
+    .envelope-wrap.open{transform:scale(.9)}
+    .music{right:22px;bottom:22px}
+    .footer{margin-top:48px}
+  }
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
+<div class="grain"></div>
+<main class="page">
+  <div class="eyebrow">Một vài lời từ tận đáy lòng</div>
+  <h1>Gửi em, người bạn quý</h1>
+  <p class="subtitle">Có những điều đôi khi rất khó nói thành lời.<br>Nhưng hôm nay, anh muốn thử nói với em bằng tất cả sự chân thành.</p>
 
-<canvas id="canvas"></canvas>
+  <section class="stage" aria-label="Phong bì thư">
+    <div>
+      <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Mở phong bì">
+        <div class="envelope"></div>
+        <div class="letter"><small>Một lời nhắn dành cho em</small><strong>Gửi em ♡</strong></div>
+        <div class="flap"></div>
+        <div class="seal">♡</div>
+      </div>
+      <div class="tap-hint" id="hint">Chạm để mở lá thư</div>
+    </div>
+  </section>
 
-<div class="title">
+  <section class="message" id="message">
+    <div class="rule"></div>
+    <h2>Anh thật lòng xin lỗi</h2>
+    <div class="typed" id="typed"></div>
+    <div class="signature" id="signature">Cảm ơn em vì đã lắng nghe. ♡</div>
+    <div class="actions">
+      <button class="primary" id="forgive">Anh hiểu rồi</button>
+      <button id="again">Đọc lại lời nhắn</button>
+    </div>
+    <div class="rule"></div>
+  </section>
+  <div class="footer">Chân thành · Tôn trọng · Trân quý tình bạn</div>
+</main>
 
-🌸 Chúc mừng ngày Quốc tế Phụ nữ 8/3 🌸
-
-<div class="subtitle">
-
-Chúc bạn luôn xinh đẹp, hạnh phúc  
-và tràn đầy yêu thương ❤️
-
-</div>
-
-</div>
-
-<audio id="music" autoplay loop>
-<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-love-11741.mp3">
-</audio>
+<button class="music" id="musicBtn" aria-label="Bật nhạc">♫ Bật nhạc</button>
 
 <script>
-
-const canvas=document.getElementById("canvas")
-
-const ctx=canvas.getContext("2d")
-
-canvas.width=window.innerWidth
-canvas.height=window.innerHeight
-
-let particles=[]
-
-class Particle{
-
-constructor(x,y,color){
-
-this.x=x
-this.y=y
-this.color=color
-
-let angle=Math.random()*Math.PI*2
-
-let speed=Math.random()*6
-
-this.vx=Math.cos(angle)*speed
-this.vy=Math.sin(angle)*speed
-
-this.life=100
-
-}
-
-update(){
-
-this.x+=this.vx
-this.y+=this.vy
-
-this.vy+=0.03
-
-this.life--
-
-}
-
-draw(){
-
-ctx.beginPath()
-
-ctx.arc(this.x,this.y,2,0,Math.PI*2)
-
-ctx.fillStyle=this.color
-
-ctx.fill()
-
-}
-
-}
-
-function firework(){
-
-let x=Math.random()*canvas.width
-
-let y=Math.random()*canvas.height/2
-
-const colors=["#ff4d6d","#ffd166","#06d6a0","#118ab2","#f72585"]
-
-for(let i=0;i<150;i++){
-
-particles.push(
-
-new Particle(x,y,colors[Math.floor(Math.random()*colors.length)])
-
-)
-
-}
-
-}
-
-function animate(){
-
-ctx.fillStyle="rgba(0,0,0,0.2)"
-
-ctx.fillRect(0,0,canvas.width,canvas.height)
-
-particles.forEach((p,i)=>{
-
-p.update()
-
-p.draw()
-
-if(p.life<=0){
-
-particles.splice(i,1)
-
-}
-
-})
-
-requestAnimationFrame(animate)
-
-}
-
-animate()
-
-setInterval(firework,800)
-
-function createHearts(){
-
-setInterval(()=>{
-
-let heart=document.createElement("div")
-
-heart.className="heart"
-
-heart.innerHTML="❤️"
-
-heart.style.left=Math.random()*window.innerWidth+"px"
-
-heart.style.top=window.innerHeight+"px"
-
-heart.style.fontSize=(20+Math.random()*30)+"px"
-
-document.body.appendChild(heart)
-
-setTimeout(()=>heart.remove(),6000)
-
-},800)
-
-}
-
-createHearts()
-
-function createPetals(){
-
-setInterval(()=>{
-
-let p=document.createElement("div")
-
-p.className="petal"
-
-p.innerHTML="🌸"
-
-p.style.left=Math.random()*window.innerWidth+"px"
-
-p.style.animationDuration=(6+Math.random()*5)+"s"
-
-document.body.appendChild(p)
-
-setTimeout(()=>p.remove(),10000)
-
-},500)
-
-}
-
-createPetals()
-
+(() => {
+  const envelope = document.getElementById('envelope');
+  const message = document.getElementById('message');
+  const typed = document.getElementById('typed');
+  const signature = document.getElementById('signature');
+  const hint = document.getElementById('hint');
+  const forgive = document.getElementById('forgive');
+  const again = document.getElementById('again');
+
+  const letterText = "Anh xin lỗi vì đã làm em buồn. Anh biết mình đã sai và thật lòng muốn sửa đổi. Anh mong em cho anh cơ hội để chứng minh điều đó.\n\nAnh không mong em phải quên đi ngay, chỉ mong em hiểu rằng anh thật sự trân trọng tình bạn này. Anh sẽ cố gắng thể hiện bằng hành động, chứ không chỉ bằng lời nói.";
+  let opened = false, typingTimer;
+
+  function typeLetter() {
+    clearInterval(typingTimer);
+    typed.textContent = '';
+    signature.classList.remove('show');
+    let i = 0;
+    typingTimer = setInterval(() => {
+      typed.textContent = letterText.slice(0, i++);
+      if (i > letterText.length) {
+        clearInterval(typingTimer);
+        signature.classList.add('show');
+      }
+    }, 38);
+  }
+
+  function openLetter() {
+    if (opened) return;
+    opened = true;
+    envelope.classList.add('open');
+    hint.textContent = 'Một lời xin lỗi chân thành';
+    setTimeout(() => {
+      message.classList.add('show');
+      typeLetter();
+      message.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 850);
+    for(let i=0;i<14;i++) setTimeout(makeHeart, i*120);
+  }
+  envelope.addEventListener('click', openLetter);
+  envelope.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
+  });
+  again.addEventListener('click', typeLetter);
+  forgive.addEventListener('click', () => {
+    forgive.textContent = 'Cảm ơn em đã lắng nghe ♡';
+    forgive.disabled = true;
+    forgive.style.opacity = '.8';
+    for(let i=0;i<18;i++) setTimeout(makeHeart, i*100);
+  });
+
+  function makeHeart(){
+    const el=document.createElement('span');
+    el.className='float';
+    el.textContent=Math.random()>.35?'♡':'♥';
+    el.style.left=(Math.random()*100)+'vw';
+    el.style.fontSize=(12+Math.random()*17)+'px';
+    el.style.animationDuration=(7+Math.random()*7)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),15000);
+  }
+  function makePetal(){
+    const el=document.createElement('i');
+    el.className='petal';
+    el.style.left=Math.random()*100+'vw';
+    el.style.setProperty('--drift',(Math.random()*180-90)+'px');
+    el.style.animationDuration=(9+Math.random()*9)+'s';
+    el.style.opacity=.25+Math.random()*.45;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),19000);
+  }
+  setInterval(makePetal, 850);
+  setInterval(()=>{if(opened)makeHeart()},1800);
+
+  // Giai điệu nền nhẹ tạo trực tiếp bằng Web Audio API, không cần tải file nhạc.
+  let audioCtx=null, musicOn=false, musicTimer=null, noteIndex=0;
+  const musicBtn=document.getElementById('musicBtn');
+  const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23,
+               246.94,329.63,392.00,329.63,220.00,293.66,369.99,293.66];
+  function playNote(freq, start){
+    if(!audioCtx)return;
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    const filter=audioCtx.createBiquadFilter();
+    osc.type='sine'; osc.frequency.value=freq;
+    filter.type='lowpass'; filter.frequency.value=900;
+    gain.gain.setValueAtTime(0.0001,start);
+    gain.gain.exponentialRampToValueAtTime(0.045,start+.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001,start+1.45);
+    osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
+    osc.start(start);osc.stop(start+1.5);
+  }
+  function startMusic(){
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContext){musicBtn.textContent='♫ Không hỗ trợ nhạc';return;}
+    audioCtx=audioCtx||new AudioContext();
+    audioCtx.resume();
+    musicOn=true;musicBtn.textContent='♫ Tắt nhạc';
+    if(musicTimer)clearInterval(musicTimer);
+    musicTimer=setInterval(()=>{
+      const now=audioCtx.currentTime;
+      playNote(notes[noteIndex%notes.length],now);
+      if(noteIndex%4===0)playNote(notes[(noteIndex+4)%notes.length]/2,now);
+      noteIndex++;
+    },850);
+  }
+  function stopMusic(){
+    musicOn=false;
+    if(musicTimer)clearInterval(musicTimer);
+    musicBtn.textContent='♫ Bật nhạc';
+  }
+  musicBtn.addEventListener('click',()=>musicOn?stopMusic():startMusic());
+})();
 </script>
-
 </body>
 </html>
